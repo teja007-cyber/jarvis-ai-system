@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: jarvis-ai
+    env: python
+    buildCommand: pip install -r requirements.txt && python -m spacy download en_core_web_sm
+    startCommand: uvicorn api_server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: JARVIS_ENV
+        value: production
+      - key: JARVIS_DEBUG
+        value: "False"
+      - key: PORT
+        value: 8000
+    plan: free # Or your preferred plan

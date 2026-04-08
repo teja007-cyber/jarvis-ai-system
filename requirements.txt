@@ -1,0 +1,32 @@
+# --- Jarvis Multi-Agent System Core Requirements ---
+
+# Core Web and API
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# Asynchronous and Network
+# Note: asyncio is built-in for Python 3.10+
+aiohttp>=3.8.0
+aiofiles>=23.1.0
+requests>=2.31.0
+beautifulsoup4>=4.12.2
+
+# NLP, AI, and OCR
+spacy>=3.6.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+
+# Voice and Multimedia
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90
+
+# System and Utilities
+psutil>=5.9.5
+PyYAML>=6.0.1
+aioconsole>=0.6.1
+
+# Development and Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.1

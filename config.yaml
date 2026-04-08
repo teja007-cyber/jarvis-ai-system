@@ -1,0 +1,29 @@
+system:
+  project_name: "Jarvis Multi-Agent System"
+  version: "1.0.0"
+  log_level: "INFO"
+  db_path: "jarvis_memory.db"
+  max_concurrency: 5
+
+supervisor:
+  default_timeout: 30
+  max_retries: 3
+  routing_strategy: "dynamic"
+
+agents:
+  planner:
+    model: "gpt-4-turbo"
+    timeout: 60
+  nlp:
+    spacy_model: "en_core_web_sm"
+  ocr:
+    tesseract_path: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  code:
+    model: "gpt-4-turbo"
+  vision:
+    model: "gpt-4-vision-preview"
+
+paths:
+  storage: "./storage"
+  logs: "./logs"
+  temp: "./temp"
