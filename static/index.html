@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis | Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="stars-container"></div>
+    <div class="overlay"></div>
+    
+    <main class="dashboard">
+        <header>
+            <div class="logo">
+                <span class="pulse"></span>
+                <h1>JARVIS <span class="version">v1.1.0</span></h1>
+            </div>
+            <div class="system-meta">
+                <div class="meta-item">
+                    <span class="label">STATUS</span>
+                    <span id="system-status" class="value status-initializing">INITIALIZING</span>
+                </div>
+                <div class="meta-item">
+                    <span class="label">UPTIME</span>
+                    <span id="uptime" class="value">00:00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="grid-container">
+            <!-- Left Panel: Agent Status -->
+            <div class="panel glass agents-panel">
+                <div class="panel-header">
+                    <h2><i class="icon"></i> CORE AGENTS</h2>
+                    <span class="count"><span id="active-agents">0</span>/28</span>
+                </div>
+                <div id="agent-grid" class="agent-grid">
+                    <!-- Agents will be injected here -->
+                    <div class="agent-placeholder">Loading neural links...</div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Terminal & Interaction -->
+            <div class="main-column">
+                <div class="panel glass interactive-panel">
+                    <div class="panel-header">
+                        <h2>COMMAND INTERFACE</h2>
+                    </div>
+                    <div id="terminal" class="terminal">
+                        <div class="terminal-output" id="terminal-output">
+                            <div class="line system">Welcome to Jarvis Command Center.</div>
+                            <div class="line system">System ready for localized neural processing.</div>
+                        </div>
+                        <form id="command-form" class="command-input-container">
+                            <span class="prompt">></span>
+                            <input type="text" id="command-input" placeholder="Enter command (e.g., 'Search for latest AI news')..." autocomplete="off">
+                            <button type="submit" class="send-btn">EXECUTE</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="panel glass logs-panel">
+                    <div class="panel-header">
+                        <h2>SYSTEM LOGS</h2>
+                    </div>
+                    <div id="log-container" class="log-container">
+                        <pre id="log-content">Fetching real-time streams...</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -2,7 +2,8 @@ import os
 import asyncio
 import logging
 from fastapi import FastAPI, HTTPException, BackgroundTasks
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Dict, Any, Optional
 import uvicorn
@@ -20,6 +21,13 @@ app = FastAPI(
     description="Dedicated API server for Jarvis Multi-Agent System",
     version="1.1.0"
 )
+
+# Ensure static directory exists
+if not os.path.exists("static"):
+    os.makedirs("static")
+
+# Mount static files
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Shared system state
 state: Dict[str, Any] = {
@@ -69,10 +77,21 @@ async def startup_event():
     """
     state["background_task"] = asyncio.create_task(run_jarvis_background())
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 async def root():
-    """Standard health check endpoint."""
-    return {"message": "Jarvis is running", "system_status": state["status"]}
+    """Serve the Jarvis Command Center UI."""
+    index_path = os.path.join("static", "index.html")
+    if os.path.exists(index_path):
+        with open(index_path, "r") as f:
+            return f.read()
+    return """
+    <html>
+        <body style="background: #0a0a0a; color: #fff; text-align: center; padding-top: 50px; font-family: system-ui;">
+            <h1>Jarvis Command Center</h1>
+            <p>UI assets are still loading. Please refresh in a moment.</p>
+        </body>
+    </html>
+    """
 
 @app.get("/status")
 async def get_status():
