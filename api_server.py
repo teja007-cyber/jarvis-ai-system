@@ -1,9 +1,10 @@
 import os
 import asyncio
 import logging
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.responses import PlainTextResponse
-from typing import Dict, Any
+from pydantic import BaseModel
+from typing import Dict, Any, Optional
 import uvicorn
 
 # Integration imports
@@ -26,6 +27,10 @@ state: Dict[str, Any] = {
     "status": "initializing",
     "background_task": None
 }
+
+class TaskRequest(BaseModel):
+    request: str
+    context: Optional[Dict[str, Any]] = None
 
 async def run_jarvis_background():
     """
@@ -81,6 +86,29 @@ async def get_status():
             "api_status": state["status"],
             "message": "Supervisor is still initializing or encountered an error."
         }
+
+@app.post("/process")
+async def process_task(task: TaskRequest):
+    """
+    Submits a command to Jarvis.
+    Example: {"request": "Create a file named hello.py"}
+    """
+    if state["status"] != "running" or state["supervisor"] is None:
+        raise HTTPException(status_code=503, detail="Jarvis is still initializing or in error state.")
+    
+    try:
+        logger.info(f"Received user request: {task.request}")
+        # Pass the request to the supervisor
+        response = await state["supervisor"].handle_request(task.request)
+        return response
+    except Exception as e:
+        logger.error(f"Error processing user request: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/chat")
+async def chat_alias(task: TaskRequest):
+    """Alias for /process for better UX integration."""
+    return await process_task(task)
 
 @app.get("/logs", response_class=PlainTextResponse)
 async def get_logs(lines: int = 100):
